@@ -1,0 +1,72 @@
+meta {
+  name: Get University Detail
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{apiUrl}}/university/:universityId
+  body: none
+  auth: bearer
+}
+
+params:path {
+  universityId: 1
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Get University Detail API
+
+  특정 대학교의 상세 정보를 조회하는 API입니다.
+
+  ## Response
+  ```json
+  {
+    "id": 1,
+    "name": "서울대학교",
+    "nameEn": "Seoul National University",
+    "country": "한국",
+    "region": "ASIA",
+    "logo": "https://example.com/university1.jpg",
+    "ranking": 36,
+    "description": "대한민국 최고의 대학교",
+    "website": "https://snu.ac.kr",
+    "location": {
+      "address": "서울특별시 관악구 관악로 1",
+      "latitude": 37.4601,
+      "longitude": 126.9520
+    },
+    "majors": [
+      {
+        "id": 1,
+        "name": "컴퓨터공학",
+        "description": "컴퓨터 과학 및 공학 전공"
+      }
+    ],
+    "admissionInfo": {
+      "gpaRequirement": 3.5,
+      "languageRequirements": [
+        {
+          "test": "TOEFL",
+          "minScore": 100
+        },
+        {
+          "test": "IELTS",
+          "minScore": 7.0
+        }
+      ],
+      "tuition": {
+        "domestic": 4000000,
+        "international": 8000000,
+        "currency": "KRW"
+      }
+    },
+    "isFavorite": false,
+    "mentorCount": 15
+  }
+  ```
+}

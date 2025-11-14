@@ -1,0 +1,58 @@
+meta {
+  name: Get Mentor Detail
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{apiUrl}}/mentors/:mentorId
+  body: none
+  auth: bearer
+}
+
+params:path {
+  mentorId: 1
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Get Mentor Detail API
+
+  특정 멘토의 상세 정보를 조회하는 API입니다.
+
+  ## Response
+  ```json
+  {
+    "id": 1,
+    "name": "John Mentor",
+    "profileImage": "https://example.com/mentor1.jpg",
+    "university": {
+      "id": 1,
+      "name": "서울대학교",
+      "country": "한국",
+      "logo": "https://example.com/university1.jpg"
+    },
+    "major": "컴퓨터공학",
+    "grade": 3,
+    "bio": "안녕하세요. 멘토 John입니다.",
+    "channels": ["학교생활", "진로상담"],
+    "articles": [
+      {
+        "id": 1,
+        "title": "대학 생활 팁",
+        "content": "유용한 팁들...",
+        "likeCount": 20,
+        "createdAt": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "likeCount": 50,
+    "isLiked": false,
+    "status": "ACTIVE",
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  }
+  ```
+}

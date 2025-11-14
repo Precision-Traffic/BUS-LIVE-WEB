@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "BUS-LIVE-WEB API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

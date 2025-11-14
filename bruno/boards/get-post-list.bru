@@ -1,0 +1,56 @@
+meta {
+  name: Get Post List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{apiUrl}}/boards?page=1&limit=20&boardCode=FREE
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 20
+  boardCode: FREE
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Get Post List API
+
+  게시판 글 목록을 조회하는 API입니다.
+
+  ## Response
+  ```json
+  {
+    "posts": [
+      {
+        "id": 1,
+        "boardCode": "FREE",
+        "title": "첫 번째 게시글",
+        "content": "게시글 내용입니다.",
+        "author": {
+          "id": 1,
+          "name": "John Doe",
+          "profileImage": "https://example.com/profile.jpg"
+        },
+        "likeCount": 10,
+        "commentCount": 5,
+        "createdAt": "2024-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 20,
+      "total": 100,
+      "totalPages": 5
+    }
+  }
+  ```
+}

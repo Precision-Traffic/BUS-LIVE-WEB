@@ -1,0 +1,57 @@
+meta {
+  name: Get Mentor List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{apiUrl}}/mentors?page=1&limit=20&region=ASIA
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 20
+  region: ASIA
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Get Mentor List API
+
+  멘토 목록을 조회하는 API입니다.
+
+  ## Response
+  ```json
+  {
+    "mentors": [
+      {
+        "id": 1,
+        "name": "John Mentor",
+        "profileImage": "https://example.com/mentor1.jpg",
+        "university": {
+          "id": 1,
+          "name": "서울대학교",
+          "country": "한국"
+        },
+        "major": "컴퓨터공학",
+        "bio": "안녕하세요. 멘토 John입니다.",
+        "channels": ["학교생활", "진로상담"],
+        "likeCount": 50,
+        "isLiked": false,
+        "status": "ACTIVE"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 20,
+      "total": 50,
+      "totalPages": 3
+    }
+  }
+  ```
+}

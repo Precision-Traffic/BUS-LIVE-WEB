@@ -1,0 +1,60 @@
+meta {
+  name: Get Post Detail
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{apiUrl}}/community/posts/:postId
+  body: none
+  auth: bearer
+}
+
+params:path {
+  postId: 1
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Get Post Detail API
+
+  특정 게시글의 상세 정보를 조회하는 API입니다.
+
+  ## Response
+  ```json
+  {
+    "id": 1,
+    "boardCode": "FREE",
+    "title": "첫 번째 게시글",
+    "content": "게시글 내용입니다.",
+    "images": [
+      "https://example.com/image1.jpg"
+    ],
+    "author": {
+      "id": 1,
+      "name": "John Doe",
+      "profileImage": "https://example.com/profile.jpg"
+    },
+    "likeCount": 10,
+    "commentCount": 5,
+    "isLiked": false,
+    "comments": [
+      {
+        "id": 1,
+        "content": "댓글 내용입니다.",
+        "author": {
+          "id": 2,
+          "name": "Jane Doe",
+          "profileImage": "https://example.com/profile2.jpg"
+        },
+        "createdAt": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z"
+  }
+  ```
+}

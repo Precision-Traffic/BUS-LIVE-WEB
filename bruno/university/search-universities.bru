@@ -1,0 +1,58 @@
+meta {
+  name: Search Universities
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{apiUrl}}/university/search?keyword=서울&region=ASIA&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  keyword: 서울
+  region: ASIA
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Search Universities API
+
+  대학교를 검색하는 API입니다.
+
+  ## Response
+  ```json
+  {
+    "universities": [
+      {
+        "id": 1,
+        "name": "서울대학교",
+        "nameEn": "Seoul National University",
+        "country": "한국",
+        "region": "ASIA",
+        "logo": "https://example.com/university1.jpg",
+        "ranking": 36,
+        "description": "대한민국 최고의 대학교",
+        "isFavorite": false,
+        "location": {
+          "address": "서울특별시 관악구",
+          "latitude": 37.4601,
+          "longitude": 126.9520
+        }
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 20,
+      "total": 10,
+      "totalPages": 1
+    }
+  }
+  ```
+}
